@@ -1,6 +1,7 @@
 import os
 import random
 import sys
+import time
 import pygame as pg
 
 
@@ -28,6 +29,27 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     return yoko, tate
 
 
+def gameover(screen: pg.Surface) -> None:
+    black_img = pg.Surface((WIDTH, HEIGHT))  # 黒い矩形を描画
+    black_img.set_alpha(200)  # Surfaceの透明度を設定
+
+    fonto = pg.font.Font(None, 80)
+    txt = fonto.render("Game Over", True, (255, 255, 255))
+    txt_rect = txt.get_rect(center=(550, 325))
+
+    cry_kk = pg.image.load("fig/8.png")
+    cry_rct1 = cry_kk.get_rect(center=(350, 325))
+    cry_rct2 = cry_kk.get_rect(center=(750, 325))
+
+
+    screen.blit(black_img, (0, 0))
+    screen.blit(txt, txt_rect)
+    screen.blit(cry_kk, cry_rct1)
+    screen.blit(cry_kk, cry_rct2)
+    pg.display.update()
+    time.sleep(5)
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -50,7 +72,7 @@ def main():
                 return
             
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾が衝突したら
-            print("ゲームオーバー")
+            gameover(screen)
             return
         
         screen.blit(bg_img, [0, 0]) 
